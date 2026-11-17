@@ -106,6 +106,26 @@
 
 ---
 
+## 파일 구조
+
+빌드 없이 `index.html`을 바로 열어도(`file://`) 동작하도록 ES 모듈 대신 일반 `<script>` 여러 개로 나눠 불러옵니다. 파일끼리는 최상위 함수·변수를 그대로 공유합니다.
+
+| 파일 | 내용 |
+|---|---|
+| `js/config.js` | 로그 종류별 설정 (라벨·안내 문구·정규식) |
+| `js/state.js` | 전역 상태, 자주 쓰는 DOM 요소, 토스트·로딩 표시 |
+| `js/speakers.js` | 발화자 색상·칩·드롭다운·프로필 사진·추가·이름 변경 |
+| `js/messages.js` | 말풍선·댓글·트윗 DOM 생성, 편집, 드래그, 전송, 이미지 압축 |
+| `js/parsers.js` | 붙여넣기 로그 파서 (`LOG_PARSERS`에 로그 종류별 파서 등록) |
+| `js/export.js` | 백업 HTML 생성·복사·저장, PNG 저장 |
+| `js/importers.js` | 백업 HTML·카카오톡 txt·트위터 DM 불러오기 |
+| `js/main.js` | 이벤트 연결과 초기화 |
+
+- `index.html`의 `<script>` 순서를 지켜야 합니다. 불러오는 즉시 실행되는 코드는 `main.js`에만 두고, 나머지 파일에는 함수와 변수 선언만 둡니다.
+- 새 로그 종류는 `config.js`의 `LOG_TYPES`에 설정을, `parsers.js`의 `LOG_PARSERS`에 파서 함수를 추가합니다.
+
+---
+
 ## 테스트
 
 Node.js 22 이상과 Chrome(또는 Edge)이 있으면 별도 설치 없이 실행할 수 있습니다. 헤드리스 Chrome으로 `index.html`을 열어 실제 화면 동작을 확인합니다.

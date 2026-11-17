@@ -88,11 +88,11 @@ async function openApp() {
         until,
         sleep,
         // index.html을 새로 열고 웰컴 모달을 닫음 (localStorage가 비어 있어 매번 뜸)
-        async load() {
+        async load({ keepWelcome = false } = {}) {
             await send('Page.navigate', { url: 'file:///' + encodeURI(path.join(ROOT, 'index.html').replace(/\\/g, '/')) });
             const ok = await until(`location.protocol === 'file:' && document.readyState === 'complete' && typeof addMessageToDOM === 'function'`);
             if (!ok) throw new Error('index.html을 불러오지 못했습니다.');
-            await ev(`document.getElementById('welcome-overlay').classList.remove('show')`);
+            if (!keepWelcome) await ev(`document.getElementById('welcome-overlay').classList.remove('show')`);
         },
         // <input type="file">에 파일을 지정하고 change 이벤트를 발생시킴
         async upload(selector, file) {
