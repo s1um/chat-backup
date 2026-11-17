@@ -103,3 +103,19 @@
 - 순수 HTML / CSS / JavaScript (의존 라이브러리 없음)
 - [html2canvas](https://html2canvas.hertzen.com/) — PNG 캡처용 (CDN)
 - [Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR) — 폰트 (CDN)
+
+---
+
+## 테스트
+
+Node.js 22 이상과 Chrome(또는 Edge)이 있으면 별도 설치 없이 실행할 수 있습니다. 헤드리스 Chrome으로 `index.html`을 열어 실제 화면 동작을 확인합니다.
+
+```bash
+node tests/run.js                              # 전체
+node tests/run.js parsers                      # 파일 이름으로 골라서 실행
+node tests/run.js parsers --update-snapshots   # 파서 결과를 일부러 바꿨을 때 스냅샷 다시 기록
+```
+
+- Chrome을 찾지 못하면 `CHROME_PATH` 환경 변수로 실행 파일 경로를 지정합니다.
+- 로그 파서는 `tests/parsers.snapshot.json`에 기록된 결과와 비교합니다. 스냅샷을 다시 기록했다면 diff로 바뀐 부분을 확인한 뒤 커밋합니다.
+- 테스트 데이터는 모두 가짜입니다. 실제 대화 파일은 저장소에 넣지 마세요.

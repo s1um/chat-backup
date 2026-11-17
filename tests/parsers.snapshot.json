@@ -1,0 +1,169 @@
+{
+  "카카오톡": [
+    {
+      "divider": "2026년 10월 14일 수요일"
+    },
+    {
+      "speakerName": "철수",
+      "text": "안녕"
+    },
+    {
+      "speakerName": "나",
+      "text": "반가워\n둘째 줄"
+    },
+    {
+      "speakerName": "철수",
+      "text": "점심 먹자"
+    },
+    {
+      "divider": "2026년 10월 15일 목요일"
+    },
+    {
+      "speakerName": "철수",
+      "text": "대괄호 없는 형식"
+    }
+  ],
+  "트위터 DM - 탭 구분 형식": [
+    {
+      "speakerName": "나",
+      "text": "안녕"
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "응 안녕"
+    },
+    {
+      "speakerName": "나",
+      "text": "탭"
+    }
+  ],
+  "트위터 DM - 타임스탬프 형식 (발화자 2명)": [
+    {
+      "speakerName": "나",
+      "text": "안녕"
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "반가워"
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "여러 줄"
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "이름 줄로 지정"
+    },
+    {
+      "speakerName": "나",
+      "text": "마지막"
+    }
+  ],
+  "트위터 DM - 타임스탬프 형식 (발화자 3명, 상대방 B부터)": [
+    {
+      "speakerName": "상대방 B",
+      "text": "첫째"
+    },
+    {
+      "speakerName": "나",
+      "text": "둘째"
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "셋째"
+    },
+    {
+      "speakerName": "상대방 B",
+      "text": "넷째"
+    }
+  ],
+  "트위터 멘션": [
+    {
+      "speakerName": "홍길동",
+      "text": "첫 트윗 내용\n둘째 줄",
+      "handle": "@hong_gd",
+      "time": "3시간",
+      "stats": [
+        "12",
+        "3",
+        "45",
+        "1.2만"
+      ],
+      "locked": false
+    },
+    {
+      "speakerName": "김비밀",
+      "text": "두 번째 트윗",
+      "handle": "@secret_k",
+      "time": "10월 14일",
+      "stats": [
+        "1.5K"
+      ],
+      "locked": true
+    }
+  ],
+  "밴드 댓글": [
+    {
+      "speakerName": "철수",
+      "text": "첫 댓글 내용\n둘째 줄",
+      "locked": false
+    },
+    {
+      "speakerName": "영희",
+      "text": "비밀 내용",
+      "locked": true
+    },
+    {
+      "speakerName": "민수",
+      "text": "마지막 댓글",
+      "locked": false
+    }
+  ],
+  "네이버 채팅": [
+    {
+      "speakerName": "철수",
+      "text": "첫 블록은 이름부터"
+    },
+    {
+      "speakerName": "철수",
+      "text": "안녕하세요"
+    },
+    {
+      "speakerName": "나",
+      "text": "내가 보낸 말"
+    },
+    {
+      "speakerName": "철수",
+      "text": "두 줄\n메시지"
+    }
+  ],
+  "네이버 댓글": [
+    {
+      "speakerName": "철수",
+      "text": "첫 댓글\n둘째 줄",
+      "locked": false
+    },
+    {
+      "speakerName": "영희",
+      "text": "",
+      "locked": true
+    }
+  ],
+  "밴드 채팅": [
+    {
+      "speakerName": "철수",
+      "text": "안녕",
+      "locked": false
+    },
+    {
+      "speakerName": "상대방 A",
+      "text": "반가워",
+      "locked": false
+    },
+    {
+      "speakerName": "영희",
+      "text": "",
+      "locked": true
+    }
+  ]
+}
