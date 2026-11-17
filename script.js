@@ -365,6 +365,15 @@ function refreshAvatarDisplays(id) {
     });
 }
 
+// 이미 화면에 그려진 메시지의 이름 표시(말풍선 헤더·댓글·트윗)를 현재 이름으로 갱신
+function refreshNameDisplays(id) {
+    const s = speakers.find(s => s.id === id);
+    if (!s) return;
+    messagesContainer.querySelectorAll(
+        `.header-for-speaker-${id} .header-name, .speaker-${id} .comment-name > span:first-child, .speaker-${id} .tweet-name`
+    ).forEach(el => { el.textContent = s.name; });
+}
+
 function updateSpeakerColor(type) {
     const id = getCurrentSpeakerId();
     const s  = speakers.find(s => s.id === id);
@@ -412,6 +421,7 @@ function changeSpeakerName() {
     const s = speakers.find(s => s.id === id);
     if (s) {
         s.name = name;
+        refreshNameDisplays(id);
         updateSpeakerDropdown();
         speakerSelect.value = id;
         updateSpeakerChips();
