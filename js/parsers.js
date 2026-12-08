@@ -3,18 +3,36 @@
 // ── 로그 파싱 (로그 종류별) ───────────────────────
 // 카카오톡 로그 → [{ speakerName, text } | { divider }]
 // 날짜 구분선(--- 2026년 10월 14일 수요일 ---)은 divider 항목으로, 내보내기 파일 머리말은 건너뜀
+// 모바일 내보내기 형식("2026년 9월 22일 오후 11:36, 이름 : 메시지")도 지원
 function parseKakaoLines(lines) {
-    const { regex: re, dividerRe, titleRe, savedRe } = LOG_TYPES.kakao;
+    const { regex: re, dividerRe, titleRe, savedRe, mobileRe, mobileDividerRe, mobileSystemRe } = LOG_TYPES.kakao;
+    const WEEKDAYS = '일월화수목금토';
     const results = [];
     let lastEntry = null;
+    let mobile = false;   // 모바일 형식 줄을 한 번 보면 PC 형식 검사는 끔 (본문 속 "(11/18 19:00 ~" 같은 줄 오인 방지)
     lines.forEach(line => {
         const t = line.trim(); if (!t) return;
         const d = t.match(dividerRe);
         if (d) { results.push({ divider: d[1].trim() }); lastEntry = null; return; }
         if (!lastEntry && (titleRe.test(t) || savedRe.test(t))) return;
-        const m = t.match(re);
+
+        // 모바일: 날짜 줄 → PC와 같은 "2026년 9월 22일 월요일" 구분선으로
+        const md = t.match(mobileDividerRe);
+        if (md) {
+            const [, y, mo, da] = md.map(Number);
+            const wd = WEEKDAYS[new Date(y, mo - 1, da).getDay()];
+            results.push({ divider: `${y}년 ${mo}월 ${da}일 ${wd}요일` });
+            lastEntry = null; return;
+        }
+        // 모바일: 메시지 줄 (PC 정규식이 날짜를 이름으로 잘못 잡으므로 먼저 검사)
+        const mm = t.match(mobileRe);
+        if (mm) { mobile = true; lastEntry = { speakerName: mm[1].trim(), text: (mm[2] ?? '').trim() }; results.push(lastEntry); return; }
+        // 모바일: 입장·퇴장 등 시스템 메시지는 건너뜀
+        if (mobileSystemRe.test(t)) { lastEntry = null; return; }
+
+        const m = mobile ? null : t.match(re);
         if (m) { lastEntry = { speakerName: m[1].trim(), text: m[3].trim() }; results.push(lastEntry); }
-        else if (lastEntry) { lastEntry.text += '\n' + t; }
+        else if (lastEntry) { lastEntry.text = lastEntry.text ? lastEntry.text + '\n' + t : t; }
     });
     return results;
 }

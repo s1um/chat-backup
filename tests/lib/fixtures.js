@@ -62,6 +62,22 @@ const kakaoTxt = [
     '',
 ].join('\n');
 
+// 모바일 내보내기 형식 (BOM + CRLF, 본문에 시간처럼 보이는 줄 포함)
+const kakaoMobileTxt = '﻿' + [
+    '철수 님과 카카오톡 대화',
+    '저장한 날짜 : 2026년 10월 15일 오후 8:43',
+    '',
+    '',
+    '2026년 10월 14일 오전 9:00',
+    '2026년 10월 14일 오전 9:00, 철수 : 안녕',
+    '2026년 10월 14일 오전 9:01, 영희 : 반가워',
+    '(10/14 19:00 ~ 10/15 23:59)',
+    '',
+    '2026년 10월 15일 오후 1:00',
+    '2026년 10월 15일 오후 1:00, 철수 : :)',
+    '',
+].join('\r\n');
+
 // 임시 폴더에 픽스처 파일을 쓰고 경로를 돌려줌
 function writeFixtures(dir) {
     const files = {
@@ -71,6 +87,7 @@ function writeFixtures(dir) {
         bad: ['bad.js', 'alert(1); window.x = [1]'],
         group: ['group.js', 'window.YTD.direct_messages_group.part0 = []'],
         kakao: ['kakao.txt', kakaoTxt],
+        kakaoMobile: ['kakao-mobile.txt', kakaoMobileTxt],
     };
     const paths = {};
     for (const [key, [name, content]] of Object.entries(files)) {
